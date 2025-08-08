@@ -1,0 +1,36 @@
+<script>
+    class Calculator {
+    constructor(a, b, operation) {
+        this.a = parseFloat(a);
+        this.b = parseFloat(b);
+        this.operation = operation.toLowerCase();
+    }
+
+    calculate() {
+        switch (this.operation) {
+            case 'add':
+            case '+':
+                return this.a + this.b;
+            case 'subtract':
+            case '-':
+                return this.a - this.b;
+            case 'multiply':
+            case '*':
+                return this.a * this.b;
+            case 'divide':
+            case '/':
+                return this.b !== 0 ? this.a / this.b : 'Error: Division by zero';
+            default:
+                return 'Error: Invalid operation';
+        }
+    }
+}
+
+let a = prompt("Enter value for a:");
+let b = prompt("Enter value for b:");
+let operation = prompt("Enter operation (add, subtract, multiply, divide):");
+
+let calc = new Calculator(a, b, operation);
+alert("Result: " + calc.calculate());
+
+</script>
